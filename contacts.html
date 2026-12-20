@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+        <h1>Shadrack Omondi's Portfolio</h1>
+        <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contacts.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <h3>Where you can find me!</h3>
+        <p>For maximum comprehension, I have it on a table</p>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Contact</th>
+                    <th scope="col">Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GitHub</td>
+                    <td><a href="https://github.com/Shadrack-445">GitHub Link</a></td>
+                </tr>
+                <tr>
+                    <td>Instagram</td>
+                    <td><a href="https://www.instagram.com/omondi_415?stkn=MWZjeGd2Zms5cGYyZg%3D%3D&utm_source=qr">Instagram Link</a></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2"><em>There will be more links set up in due time</em></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <h3>Send me a message</h3>
+        <form id="contact-form" novalidate>
+            <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name">
+                <span class="error" id="name-error" role="alert"></span>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+                <span class="error" id="email-error" role="alert"></span>
+            </div>
+            <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+                <span class="error" id="message-error" role="alert"></span>
+            </div>
+            <button type="submit">Send</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+    <footer>
+        Copyright &copy; Shadrack Omondi
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

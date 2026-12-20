@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+        <h1>Shadrack Omondi's Portfolio</h1>
+        <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="contacts.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <h3>My Projects</h3>
+        <p>Things I have built or am building. Search by keyword, filter by language, or open a project to see how it works.</p>
+
+        <div>
+            <label for="project-search">Search projects</label>
+            <input type="search" id="project-search" placeholder="Try chess or API">
+            <div class="filter-buttons" role="group" aria-label="Filter projects by language">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
+            </div>
+        </div>
+        <p id="project-count" class="project-count" aria-live="polite"></p>
+
+        <section class="projects">
+            <article class="project-card" data-tags="javascript api">
+                <h4>Chess Elo Tracker Overlay</h4>
+                <p class="tags"><span class="tag">JavaScript</span><span class="tag">Chess.com API</span><span class="tag">Completed</span></p>
+                <p class="description">An animated Elo tracker for my chess Twitch stream. It polls Chess.com's public API every 15 seconds and updates the rating on screen using DOM manipulation and classList-driven animation.</p>
+                <button type="button" class="details-btn" data-dialog="dialog-chess">How it works</button>
+                <a class="repo-link" href="https://github.com/Shadrack-445/YOUR-CHESS-REPO-NAME">View on GitHub</a>
+            </article>
+
+            <article class="project-card" data-tags="python data-structures">
+                <h4>Barbershop Scheduler</h4>
+                <p class="tags"><span class="tag">Python</span><span class="tag">Data structures</span><span class="tag">In progress</span></p>
+                <p class="description">A menu-driven Python program for running a barbershop day. A linked list manages the walk-in waiting list, and a binary search tree handles time-slot lookup and an ordered schedule.</p>
+                <button type="button" class="details-btn" data-dialog="dialog-barbershop">How it works</button>
+                <a class="repo-link" href="https://github.com/Shadrack-445/CSC3020-TermProject">View on GitHub</a>
+            </article>
+        </section>
+
+        <p>More projects will be added as I finish them.</p>
+
+        <dialog id="dialog-chess" class="project-dialog">
+            <div class="dialog-head">
+                <h4>Chess Elo Tracker Overlay</h4>
+                <button type="button" class="close-btn" aria-label="Close">&times;</button>
+            </div>
+            <p>The overlay asks Chess.com's public API for my current rating every 15 seconds. When the number changes, the script updates the text on screen and adds a CSS class to trigger the animation, so viewers can see the change.</p>
+            <h5>Key code</h5>
+            <pre><code><pre><code>const USERNAME = "joesPh13";
+const POLL_INTERVAL_MS = 15000; // how often to check for a new game
+
+async function fetchLatestGame() {
+  try {
+    const archivesRes = await fetch(`https://api.chess.com/pub/player/${USERNAME}/games/archives`);
+    const archivesData = await archivesRes.json();
+    const archives = archivesData.archives;
+    if (!archives || archives.length === 0) return null;
+
+    const latestArchiveUrl = archives[archives.length - 1];
+    const gamesRes = await fetch(latestArchiveUrl);
+    const gamesData = await gamesRes.json();
+    const games = gamesData.games;
+    if (!games || games.length === 0) return null;
+
+    return games[games.length - 1]; // most recent game
+  } catch (err) {
+    console.error("Error fetching chess.com data:", err);
+    return null;
+  }
+}
+
+// ...inside poll(): only react if this is a NEW game
+if (endTime !== lastGameEndTime) {
+  const delta = rating - lastKnownRating;
+  if (delta !== 0) {
+    animateTo(rating, delta);
+  }
+  lastKnownRating = rating;
+  lastGameEndTime = endTime;
+}
+
+// ...inside animateTo(): restart the CSS animation
+eloNumberEl.classList.remove("bump-up", "bump-down");
+void eloNumberEl.offsetWidth; // restart animation
+eloNumberEl.classList.add(delta > 0 ? "bump-up" : "bump-down");
+
+poll();
+setInterval(poll, POLL_INTERVAL_MS);</code></pre></code></pre>
+        </dialog>
+
+        <dialog id="dialog-barbershop" class="project-dialog">
+            <div class="dialog-head">
+                <h4>Barbershop Scheduler</h4>
+                <button type="button" class="close-btn" aria-label="Close">&times;</button>
+            </div>
+            <p>Walk-in customers join a linked list: new customers are added to the end, the next customer is taken from the front, and a cancelled customer is removed from wherever they are in the list. Appointments are stored in a binary search tree by time slot, so a slot can be looked up quickly and the whole schedule can be printed in time order. It runs in the terminal for now.</p>
+            <h5>Key code</h5>
+            <pre><code><pre><code># linked list: the walk-in line
+def add(self, phone):
+    # new walk-ins go at the tail
+    node = WalkInNode(phone)
+    if self.tail is None:
+        self.head = self.tail = node
+    else:
+        self.tail.next = node
+        self.tail = node
+    self.size += 1
+
+def serve_next(self):
+    # take the person at the head
+    if self.head is None:
+        return None
+    phone = self.head.phone
+    self.head = self.head.next
+    if self.head is None:
+        self.tail = None
+    self.size -= 1
+    return phone
+
+# binary search tree: the appointment schedule
+def insert(self, time, phone):
+    # no double-booking
+    if self.search(time):
+        return False
+    self.root = self._insert(self.root, time, phone)
+    return True
+
+def _insert(self, node, time, phone):
+    if node is None:
+        return SlotNode(time, phone)
+    if time &lt; node.time:
+        node.left = self._insert(node.left, time, phone)
+    else:
+        node.right = self._insert(node.right, time, phone)
+    return node</code></pre></code></pre>
+        </dialog>
+    </main>
+    <footer>
+        Copyright &copy; Shadrack Omondi
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
